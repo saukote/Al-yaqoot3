@@ -1,0 +1,61 @@
+:host{display:contents}
+
+/* Announcement bar */
+.announce{background:var(--maroon-deep);color:var(--lgold);display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 5%;text-align:center}
+.announce p{font-family:var(--font-head);font-size:.86rem;font-weight:500;letter-spacing:.03em}
+.announce span{color:var(--gold-soft);font-size:.75rem}
+
+/* Luxury boutique navigation */
+header{position:sticky;top:0;z-index:100;background:rgba(245,233,223,.98);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);padding:8px 4%;border-bottom:1px solid rgba(74,16,42,.14);box-shadow:0 4px 18px rgba(74,16,42,.06)}
+.logo{cursor:pointer;display:flex;align-items:center;flex:0 0 auto;padding-right:clamp(16px,2vw,28px);border-right:1px solid rgba(74,16,42,.28)}
+.logo img{height:62px;width:auto;mix-blend-mode:multiply}
+nav{flex:1;display:flex;justify-content:center;min-width:0}
+nav ul{list-style:none;display:flex;align-items:center;justify-content:center;gap:clamp(0px,.45vw,7px)}
+nav a{display:block;color:#422c29;cursor:pointer;font-family:var(--font-head);font-size:clamp(.84rem,.98vw,.98rem);font-weight:500;letter-spacing:.015em;transition:color .22s ease,background-color .22s ease,transform .22s ease;padding:9px 12px;border-radius:50px;white-space:nowrap}
+nav a:hover{color:#4A102A;background:rgba(74,16,42,.07)}
+nav a.active{background:#4A102A;color:#fff}
+nav a.active:hover{background:#5A1934;color:#fff}
+.mobile-tools{display:none}
+.head-right{display:flex;align-items:center;gap:clamp(8px,1vw,15px);flex:0 0 auto}
+.icon-btn{position:relative;background:none;border:none;color:#4A102A;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:7px;transition:color .2s ease,transform .2s ease}
+.icon-btn:hover{color:var(--gold);transform:translateY(-2px)}
+.icon-btn svg{display:block}
+.badge{position:absolute;top:-1px;right:-2px;background:#4A102A;color:#fff;border:1.5px solid #F5E9DF;border-radius:50%;min-width:18px;height:18px;padding:0 4px;font-size:.66rem;display:flex;align-items:center;justify-content:center;font-weight:500;line-height:1}
+.hamburger{display:none;background:none;border:0;color:#4A102A;cursor:pointer;width:40px;height:40px;padding:9px;flex-direction:column;justify-content:center;gap:6px}
+.hamburger span{display:block;width:22px;height:1.5px;background:currentColor;transition:transform .22s ease}
+.hamburger[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.hamburger[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.head-search{position:absolute;top:100%;left:0;right:0;background:var(--white);padding:12px 5%;box-shadow:var(--shadow)}
+.head-search input{width:100%;padding:12px 20px;border-radius:50px;border:1.5px solid var(--lgold);font-size:1rem;outline:none;background:var(--cream)}
+.head-search input:focus{border-color:var(--gold)}
+
+@media(max-width:1200px){
+  header{gap:14px}
+  .logo img{height:57px}
+  .hamburger{display:flex}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#F5E9DF;padding:18px 5% 22px;border-bottom:1px solid rgba(74,16,42,.14);box-shadow:var(--shadow)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;gap:5px}
+  nav a{font-size:1.12rem;padding:10px 15px}
+  .mobile-tools{display:flex;align-items:center;gap:18px;border-top:1px solid rgba(74,16,42,.16);margin-top:12px;padding-top:14px}
+  .mobile-tools .icon-btn{gap:7px;font-size:.95rem;font-family:var(--font-head)}
+}
+
+@media(max-width:640px){
+  header{padding:7px 5%;gap:8px}
+  .logo{padding-right:14px}
+  .logo img{height:52px}
+  .head-right{margin-left:auto;gap:4px}
+  .head-right>.icon-btn{display:flex;padding:5px}
+  .head-right>.icon-btn svg{width:19px;height:19px}
+  .hamburger{width:38px;height:38px}
+  .announce{gap:8px;padding:4px 3%}
+  .announce p{font-size:.78rem}
+  .mobile-tools{justify-content:space-between;gap:8px}
+  .mobile-tools .icon-btn{flex-direction:column;gap:3px;font-size:.78rem;padding:6px 2px}
+  .mobile-tools .icon-btn svg{width:20px;height:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  nav a,.icon-btn,.hamburger span{transition:none}
+}

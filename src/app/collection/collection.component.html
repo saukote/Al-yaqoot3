@@ -1,0 +1,112 @@
+<!-- ===== 5. COLLECTION ===== -->
+<section id="collection">
+  <h2 class="sec-title">Our Premium Collection</h2>
+  <p class="sec-sub">Filter and find your favourite</p>
+
+  <!-- Category filter buttons -->
+  <div class="filters">
+    @for (c of categories; track c) {
+      <button class="fbtn" [class.active]="filter === c" (click)="setFilter(c)">{{ c }}</button>
+    }
+  </div>
+
+  <!-- Search + sort -->
+  <div class="tools">
+    <input type="text" [(ngModel)]="visit.searchText" placeholder="🔍 Search by name...">
+    <select [(ngModel)]="sortBy">
+      <option value="">Sort By</option>
+      <option value="price">Price: Low to High</option>
+      <option value="-price">Price: High to Low</option>
+      <option value="name">Name: A-Z</option>
+    </select>
+    <button
+      type="button"
+      class="fbtn"
+      [class.active]="visit.showFavoritesOnly"
+      [attr.aria-pressed]="visit.showFavoritesOnly"
+      (click)="visit.showFavoritesOnly = !visit.showFavoritesOnly">
+      {{ visit.showFavoritesOnly ? '♥ Showing Favorites' : '♡ Favorites (' + visit.favorites.length + ')' }}
+    </button>
+  </div>
+
+  <!-- Product grid -->
+  <div class="grid">
+    @for (p of filtered; track p.id) {
+      <div class="card">
+        @if (p.badge) {
+          <span class="tag" [class.new]="p.badge === 'NEW'">{{ p.badge }}</span>
+        }
+        <div class="imgwrap">
+          <img [src]="p.img" [alt]="p.name" loading="lazy" (error)="$any($event.target).style.opacity = '0.25'">
+          <button
+            type="button"
+            class="favorite-btn"
+            [class.active]="visit.isFavorite(p)"
+            [attr.aria-pressed]="visit.isFavorite(p)"
+            [attr.aria-label]="visit.isFavorite(p) ? 'Remove ' + p.name + ' from favorites' : 'Add ' + p.name + ' to favorites'"
+            (click)="visit.toggleFavorite(p)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="info">
+          <h3>{{ p.name }}</h3>
+          <div class="meta">{{ p.wearCategory }} • {{ p.category }} • {{ p.fabric }}</div>
+          <div class="stars">{{ p.rating | stars }} <span class="meta">({{ p.rating }})</span></div>
+          <div class="price">
+            <b>₹{{ p.price | number }}</b>
+            @if (p.oldPrice) {
+              <s>₹{{ p.oldPrice | number }}</s>
+              <span class="off">{{ getDiscount(p) }}% OFF</span>
+            }
+          </div>
+          <div class="sizes">
+            @for (sz of p.sizes; track sz) {
+              <span class="size" [class.sel]="p.size === sz" (click)="p.size = sz">{{ sz }}</span>
+            }
+          </div>
+          <div class="btns">
+            <button class="btn btn-maroon" (click)="visit.addToVisit(p)">🛍️ Add to Home Visit</button>
+            <button class="btn btn-outline" (click)="openQuick(p)">👁️ Quick View</button>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty">{{ visit.showFavoritesOnly ? '♡ No favorites yet. Tap a product heart to save it.' : '😔 No outfits found. Try another search or category.' }}</div>
+    }
+  </div>
+</section>
+
+<!-- Quick View modal -->
+@if (visit.quick; as q) {
+  <div class="overlay" (click)="closeQuick()">
+    <div class="modal qv-modal" (click)="$event.stopPropagation()">
+      <div class="qv">
+        <img [src]="q.img" [alt]="q.name" (error)="$any($event.target).style.opacity = '0.25'">
+        <div>
+          <h3>{{ q.name }}</h3>
+          <div class="meta">{{ q.category }} • {{ q.fabric }}</div>
+          <div class="stars">{{ q.rating | stars }} ({{ q.rating }})</div>
+          <div class="price qv-price">
+            <b>₹{{ q.price | number }}</b>
+            @if (q.oldPrice) {
+              <s>₹{{ q.oldPrice | number }}</s>
+              <span class="off">{{ getDiscount(q) }}% OFF</span>
+            }
+          </div>
+          <p class="meta">Premium quality {{ q.fabric }} {{ q.category | lowercase }}. Try it at home, feel the fabric, and pay only if you love it.</p>
+          <div class="sizes qv-sizes">
+            @for (sz of q.sizes; track sz) {
+              <span class="size" [class.sel]="q.size === sz" (click)="q.size = sz">{{ sz }}</span>
+            }
+          </div>
+          <div class="m-btns">
+            <button class="btn btn-gold" (click)="visit.addToVisit(q)">Add to Home Visit</button>
+            <button class="btn btn-outline" (click)="closeQuick()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

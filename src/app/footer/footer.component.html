@@ -1,0 +1,22 @@
+<!-- ===== 10. FOOTER ===== -->
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <h4>ABOUT AL YAQOOT FASHION</h4>
+      <p>Premium ladies ethnic wear — suits, sarees, lehengas, kurtis, co-ord sets and party wear. We bring the boutique to your home so you can shop in comfort and privacy.</p>
+    </div>
+    <div>
+      <h4>QUICK LINKS</h4>
+      @for (l of links; track l.id) {
+        <a (click)="visit.scrollTo(l.id)">{{ l.label }}</a>
+      }
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <p>📞 {{ phone }}</p>
+      <p>📍 Thane, Maharashtra</p>
+      <p>🕙 Timing: 10 AM - 8 PM</p>
+    </div>
+  </div>
+  <div class="copy">© 2026 Al Yaqoot Fashion. All Rights Reserved. | Try at Home - Buy What You Love</div>
+</footer>

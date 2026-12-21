@@ -1,0 +1,229 @@
+<!-- ===== FOUR FEATURE CARDS (click opens a popup) ===== -->
+<section class="features" aria-label="Why customers choose Al Yaqoot">
+  <div class="cards">
+    @for (c of cards; track c.key) {
+      <button type="button" class="card" (click)="open(c.key)" [attr.aria-label]="c.title + ' - open details'">
+        <span class="icon" aria-hidden="true">
+          @switch (c.key) {
+            @case ('quality') {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6h24l8 11-20 25L4 17 12 6z"/><path d="M4 17h40M17 6l-5 11 12 25M31 6l5 11-12 25M17 6h14"/></svg>
+            }
+            @case ('visit') {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22L24 7l18 15"/><path d="M10 19v22h28V19"/><path d="M24 38s-8-5.2-8-10.4c0-2.7 2-4.6 4.3-4.6 1.5 0 2.8.8 3.7 2 .9-1.2 2.2-2 3.7-2 2.3 0 4.3 1.9 4.3 4.6C32 32.8 24 38 24 38z"/></svg>
+            }
+            @case ('pricing') {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10l16-6z"/><path d="M16 24l6 6 11-12"/></svg>
+            }
+            @case ('love') {
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41S6 30 6 17.5C6 11.7 10.4 8 15.2 8c3.6 0 7 2 8.8 5.4C25.800 10 29.200 8 32.800 8 37.600 8 42 11.700 42 17.500 42 30 24 41 24 41z"/></svg>
+            }
+          }
+        </span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.text }}</p>
+        <span class="more">Learn more <span aria-hidden="true">→</span></span>
+      </button>
+    }
+  </div>
+</section>
+
+<!-- ===== POPUPS ===== -->
+@if (active) {
+  <app-modal [label]="activeTitle" (closed)="onClosed()">
+    <article class="pop">
+
+      @switch (active) {
+
+        <!-- ---------- POPUP 1: PREMIUM QUALITY ---------- -->
+        @case ('quality') {
+          <div class="pop-head">
+            <span class="pop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6h24l8 11-20 25L4 17 12 6z"/><path d="M4 17h40M17 6l-5 11 12 25M31 6l5 11-12 25M17 6h14"/></svg>
+            </span>
+            <p class="kicker">PREMIUM QUALITY</p>
+            <h2>Beautiful Styles. Quality That You Can Feel.</h2>
+          </div>
+
+          <p>At Al Yaqoot, every outfit is selected with care. We believe that true beauty lies not just in the design, but also in the fabric, finishing and little details that make an outfit special.</p>
+
+          <h3 class="section-h">What We Look For</h3>
+          <ol class="numbered">
+            <li><span class="n">1</span><div><h4>Carefully Selected Fabrics</h4><p>We focus on fabrics that look beautiful and feel comfortable to wear.</p></div></li>
+            <li><span class="n">2</span><div><h4>Fine Finishing</h4><p>We pay attention to stitching, finishing and the overall presentation of every outfit.</p></div></li>
+            <li><span class="n">3</span><div><h4>Beautiful Embroidery &amp; Detailing</h4><p>From delicate embroidery to elegant embellishments, we look for designs that stand out.</p></div></li>
+            <li><span class="n">4</span><div><h4>Style &amp; Comfort</h4><p>Our collections are selected to bring together elegant designs, a beautiful appearance and comfortable wear.</p></div></li>
+            <li><span class="n">5</span><div><h4>Quality Check Before Every Home Visit</h4><p>We take care to check the outfits before bringing them to your doorstep.</p></div></li>
+          </ol>
+
+          <div class="callout">
+            <h3>See It. Feel It. Love It.</h3>
+            <p>Pictures show you the design, but experiencing the fabric and finishing in person makes all the difference.</p>
+            <p>With Al Yaqoot, you can explore your selected outfits, feel the fabric, check the detailing and try them in the comfort of your home.</p>
+          </div>
+
+          <p class="signoff">Al Yaqoot – Fashion Comes Home</p>
+        }
+
+        <!-- ---------- POPUP 2: HOME VISIT ---------- -->
+        @case ('visit') {
+          <div class="pop-head">
+            <span class="pop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22L24 7l18 15"/><path d="M10 19v22h28V19"/><path d="M24 38s-8-5.2-8-10.4c0-2.7 2-4.6 4.3-4.6 1.5 0 2.8.8 3.7 2 .9-1.2 2.2-2 3.7-2 2.3 0 4.3 1.9 4.3 4.6C32 32.8 24 38 24 38z"/></svg>
+            </span>
+            <p class="kicker">HOME VISIT</p>
+            <h2>How Home Visit Works</h2>
+            <p class="subhead">Your Favourite Styles, Right at Your Doorstep.</p>
+          </div>
+
+          <p>Enjoy a personalised boutique-style shopping experience from the comfort of your home. Explore your favourite outfits, try them at home and purchase the ones you truly love.</p>
+
+          <h3 class="section-h">Your Home Visit in 5 Simple Steps</h3>
+          <ol class="numbered">
+            <li><span class="n">1</span><div><h4>Explore Our Collection</h4><p>Browse our collection and discover outfits you would love to try.</p></div></li>
+            <li><span class="n">2</span><div><h4>Select Your Outfits</h4><p>Choose the outfits you wish to purchase and enjoy 3 additional outfit options to explore at no extra selection or booking charge.</p></div></li>
+            <li><span class="n">3</span><div><h4>Submit Your Home Visit Request</h4><p>Add your selected outfits to your Visit Bag and submit your request with your contact details, location and preferred date and time.</p></div></li>
+            <li><span class="n">4</span><div><h4>Get Confirmation on WhatsApp</h4><p>Our team will contact you on WhatsApp to check your location and schedule availability. Your Home Visit is confirmed only after you receive confirmation from Al Yaqoot.</p></div></li>
+            <li><span class="n">5</span><div><h4>Try at Home &amp; Buy What You Love</h4><p>We bring your selected available outfits to your doorstep. Explore the designs, feel the fabric and try them comfortably. Purchase only the outfits you truly love.</p></div></li>
+          </ol>
+
+          <div class="callout">
+            <h3>A Shopping Experience Without Pressure</h3>
+            <p>You are free to choose the outfits you love. There is no obligation to purchase every selected outfit.</p>
+          </div>
+
+          <div class="cta">
+            <h3>Ready to Experience Al Yaqoot?</h3>
+            <p>Explore our collection and request your Home Visit Today.</p>
+            <div class="cta-btns">
+              <button type="button" class="btn btn-gold" (click)="goTo('book')">Book Home Visit <span aria-hidden="true">→</span></button>
+              <button type="button" class="btn btn-outline" (click)="goTo('collection')">Explore Collection</button>
+            </div>
+          </div>
+
+          <p class="signoff">Al Yaqoot – Fashion Comes Home</p>
+          <p class="signoff small">You Choose, We Bring!</p>
+        }
+
+        <!-- ---------- POPUP 3: TRANSPARENT PRICING ---------- -->
+        @case ('pricing') {
+          <div class="pop-head">
+            <span class="pop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10l16-6z"/><path d="M16 24l6 6 11-12"/></svg>
+            </span>
+            <p class="kicker">TRANSPARENT PRICING</p>
+            <h2>Transparent Pricing</h2>
+            <p class="subhead">No Hidden Charges. Just Honest Shopping.</p>
+          </div>
+
+          <p>At Al Yaqoot, we believe in keeping shopping simple, comfortable and transparent. No unnecessary extra charges – just a beautiful shopping experience at your doorstep.</p>
+
+          <h3 class="section-h">What You DON'T Pay For</h3>
+          <ul class="ticks">
+            <li>No Platform / Marketplace Fee</li>
+            <li>No Convenience Fee</li>
+            <li>No Order Processing Fee</li>
+            <li>No Small Cart Fee</li>
+            <li>No Packaging Fee</li>
+            <li>No Delivery / Shipping Fee for Home Visits</li>
+            <li>No Home Visit or Service Fee</li>
+            <li>No Booking Fee</li>
+            <li>No Website Browsing Fee</li>
+          </ul>
+
+          <h3 class="section-h">What Will You Pay For?</h3>
+          <ol class="numbered">
+            <li><span class="n">1</span><div><h4>Selected Outfits</h4><p>Pay only for the outfits you choose to purchase.</p></div></li>
+            <li><span class="n">2</span><div><h4>Additional Try-On Charges</h4><p>Your first try-on is free. Charges apply to additional outfits tried but not purchased, as per our disclosed pricing policy.</p></div></li>
+            <li><span class="n">3</span><div><h4>Applicable Taxes</h4><p>Any applicable taxes will be clearly shown before payment.</p></div></li>
+          </ol>
+
+          <div class="callout">
+            <h3>You Choose. We Bring. You Pay Only for What You Love.</h3>
+            <p>All applicable charges will be communicated clearly before your Home Visit. No hidden or surprise fees.</p>
+          </div>
+        }
+
+        <!-- ---------- POPUP 4: CUSTOMER LOVE ---------- -->
+        @case ('love') {
+          <div class="pop-head">
+            <span class="pop-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41S6 30 6 17.5C6 11.7 10.4 8 15.2 8c3.6 0 7 2 8.8 5.4C25.800 10 29.200 8 32.800 8 37.600 8 42 11.700 42 17.500 42 30 24 41 24 41z"/></svg>
+            </span>
+            <p class="kicker">CUSTOMER LOVE</p>
+            <h2>Customer Love</h2>
+            <p class="subhead">Real Experiences. Beautiful Memories.</p>
+          </div>
+
+          <!-- Section A: Customer Reviews (slider) -->
+          <h3 class="section-h">Customer Reviews</h3>
+          @if (reviews.length) {
+            <div class="slider" aria-roledescription="carousel" aria-label="Customer reviews">
+              <div class="track" [style.transform]="'translateX(-' + reviewIndex * 100 + '%)'">
+                @for (r of reviews; track r.name; let i = $index) {
+                  <div class="slide" [attr.aria-hidden]="i !== reviewIndex">
+                    <blockquote class="review-card">
+                      <div class="who">
+                        @if (r.image) {
+                          <img class="avatar" [src]="r.image" [alt]="r.name" loading="lazy">
+                        } @else {
+                          <span class="avatar initials" aria-hidden="true">{{ initials(r.name) }}</span>
+                        }
+                        <div>
+                          <strong>{{ r.name }}</strong>
+                          <span class="where">{{ r.city }}@if (r.date) { · {{ r.date }} }</span>
+                        </div>
+                      </div>
+                      <div class="rating">
+                        <span class="stars" [attr.aria-label]="r.rating + ' out of 5 stars'">{{ r.rating | stars }}</span>
+                        <span class="score">{{ r.rating }}.0 / 5</span>
+                      </div>
+                      <p class="text">“{{ r.text }}”</p>
+                    </blockquote>
+                  </div>
+                }
+              </div>
+              @if (reviews.length > 1) {
+                <div class="slider-nav">
+                  <button type="button" class="arrow" aria-label="Previous review" (click)="prev()">←</button>
+                  <div class="dots">
+                    @for (r of reviews; track r.name; let i = $index) {
+                      <button type="button" class="dot" [class.on]="i === reviewIndex" [attr.aria-label]="'Show review ' + (i + 1)" (click)="reviewIndex = i"></button>
+                    }
+                  </div>
+                  <button type="button" class="arrow" aria-label="Next review" (click)="next()">→</button>
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="empty">Customer reviews will appear here soon.</div>
+          }
+
+          <!-- Section B: Home Visits Done -->
+          <h3 class="section-h">Home Visits Done</h3>
+          <div class="visits-total">
+            <span class="big">{{ totalVisits }}</span>
+            <span class="cap">Home Visits Completed</span>
+          </div>
+
+          @if (highlights.length) {
+            <ul class="ticks">
+              @for (h of highlights; track h) { <li>{{ h }}</li> }
+            </ul>
+          } @else {
+            <div class="empty">Home visit highlights will be shared here soon.</div>
+          }
+
+          @if (photos.length) {
+            <div class="gallery">
+              @for (p of photos; track p.src) {
+                <img [src]="p.src" [alt]="p.alt" loading="lazy">
+              }
+            </div>
+          } @else {
+            <div class="empty">Customer experience photos will be added here soon.</div>
+          }
+        }
+      }
+    </article>
+  </app-modal>
+}

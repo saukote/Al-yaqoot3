@@ -1,0 +1,10 @@
+<!-- ===== STATISTICS (below hero) ===== -->
+<section class="stats" aria-label="Al Yaqoot at a glance">
+  @for (s of stats; track s.label) {
+    <div class="stat">
+      <div class="value">{{ s.value }}@if (s.star) { <span class="star" aria-hidden="true">★</span> }</div>
+      <div class="label">{{ s.label }}</div>
+      @if (s.note) { <div class="note">{{ s.note }}</div> }
+    </div>
+  }
+</section>

@@ -1,0 +1,26 @@
+.backdrop{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(40,10,22,.62);backdrop-filter:blur(3px);animation:fadeIn .22s ease both}
+.backdrop.closing{animation:fadeOut .22s ease both}
+
+.dialog{position:relative;width:100%;max-width:760px;max-height:min(90vh,900px);display:flex;flex-direction:column;background:var(--cream);border-radius:26px;border:1px solid var(--gold-soft);box-shadow:0 30px 80px rgba(40,10,22,.45);overflow:hidden;animation:rise .28s cubic-bezier(.2,.8,.2,1) both}
+.backdrop.closing .dialog{animation:sink .22s ease both}
+
+/* Thin champagne-gold rule across the top */
+.dialog::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--maroon),var(--gold-soft),var(--maroon));z-index:2}
+
+.close{position:absolute;top:16px;right:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-soft);background:#fff;color:var(--maroon);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s}
+.close:hover{background:var(--maroon);color:#fff;transform:rotate(90deg)}
+
+/* Scrollable content area: nothing can overflow the dialog */
+.body{overflow-y:auto;overflow-x:hidden;padding:46px 44px 40px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes sink{to{opacity:0;transform:translateY(16px) scale(.98)}}
+
+@media(max-width:600px){
+  .backdrop{padding:0;align-items:flex-end}
+  .dialog{max-width:none;max-height:94vh;border-radius:24px 24px 0 0}
+  .body{padding:40px 22px 30px}
+  .close{top:12px;right:12px}
+}

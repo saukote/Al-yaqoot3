@@ -1,0 +1,90 @@
+<!-- ===== 8. BOOK HOME VISIT FORM ===== -->
+<section id="book">
+  <h2 class="sec-title">Book Your FREE Home Visit</h2>
+  <p class="sec-sub">Selected Outfits: {{ visit.selected.length }} | No Advance Payment Needed</p>
+
+  <div class="form-card">
+    <form #f="ngForm" (ngSubmit)="confirmBooking(f)" novalidate>
+
+      <!-- Selected outfits with prices + auto total -->
+      <label>🛍️ Your Selected Outfits (min {{ minItems }}, max {{ maxItems }})</label>
+      <div class="sel-list">
+        @if (visit.selected.length === 0) {
+          <div class="meta">No outfits selected yet. Browse the collection and add outfits.</div>
+        }
+        @for (p of visit.selected; track p.id) {
+          <div class="sel-item">
+            <span class="n">{{ p.name }} @if (p.size) { <small class="meta">(Size {{ p.size }})</small> }</span>
+            <b>₹{{ p.price | number }}</b>
+            <button type="button" class="rm" aria-label="Remove outfit" (click)="visit.removeFromVisit(p)">✖</button>
+          </div>
+        }
+      </div>
+      @if (needMore > 0) {
+        <div class="hint">Add {{ needMore }} more outfit{{ needMore > 1 ? 's' : '' }} to book a visit.</div>
+      }
+      <!-- Name -->
+      <label for="name">Full Name *</label>
+      <input id="name" type="text" name="name" [(ngModel)]="booking.name" #name="ngModel" autocomplete="name"
+             [class.invalid]="(f.submitted || name.touched) && nameBad()" placeholder="Your full name">
+      @if ((f.submitted || name.touched) && nameBad()) { <div class="field-err">Please enter your full name</div> }
+
+      <!-- Phone -->
+      <label for="phone">Mobile Number *</label>
+      <input id="phone" type="tel" inputmode="numeric" name="phone" [(ngModel)]="booking.phone" #phone="ngModel"
+             maxlength="10" autocomplete="tel-national"
+             [class.invalid]="(f.submitted || phone.touched) && phoneBad()" placeholder="10 digit mobile number">
+      @if ((f.submitted || phone.touched) && phoneBad()) { <div class="field-err">Enter a valid 10-digit mobile number (starts with 6-9)</div> }
+
+      <!-- Address -->
+      <label for="address">Full Home Address *</label>
+      <textarea id="address" name="address" rows="3" [(ngModel)]="booking.address" #address="ngModel"
+                [class.invalid]="(f.submitted || address.touched) && addressBad()"
+                placeholder="House no, building, street, landmark"></textarea>
+      @if ((f.submitted || address.touched) && addressBad()) { <div class="field-err">Please enter your complete address (at least 10 characters)</div> }
+
+      <!-- Date: past dates blocked -->
+      <label for="date">Preferred Date *</label>
+      <input id="date" type="date" name="date" [(ngModel)]="booking.date" #date="ngModel" [min]="today"
+             [class.invalid]="(f.submitted || date.touched) && dateBad()">
+      @if ((f.submitted || date.touched) && dateBad()) { <div class="field-err">Select today or a future date</div> }
+
+      <!-- Time slot -->
+      <label for="slot">Time Slot *</label>
+      <select id="slot" name="slot" [(ngModel)]="booking.slot" #slot="ngModel"
+              [class.invalid]="(f.submitted || slot.touched) && !booking.slot">
+        <option value="">-- Select Time Slot --</option>
+        @for (s of slots; track s) { <option [value]="s">{{ s }}</option> }
+      </select>
+      @if ((f.submitted || slot.touched) && !booking.slot) { <div class="field-err">Please choose a time slot</div> }
+
+      <!-- City -->
+      <label for="city">City / Area *</label>
+      <select id="city" name="city" [(ngModel)]="booking.city" #city="ngModel"
+              [class.invalid]="(f.submitted || city.touched) && !booking.city">
+        <option value="">-- Select City / Area --</option>
+        @for (c of cities; track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+      @if ((f.submitted || city.touched) && !booking.city) { <div class="field-err">Please choose your city / area</div> }
+
+      <!-- Terms -->
+      <div class="check">
+        <input id="terms" type="checkbox" name="agree" [(ngModel)]="booking.agree">
+        <label for="terms" class="terms-label">I agree to the Home Visit Terms &amp; Conditions *</label>
+      </div>
+      @if (f.submitted && !booking.agree) { <div class="field-err terms-err">Please accept the terms to continue</div> }
+
+      @if (errorMsg) { <div class="err" role="alert">⚠️ {{ errorMsg }}</div> }
+      <button type="submit" class="btn btn-gold submit">Confirm Home Visit Booking</button>
+    </form>
+
+    <!-- Success + WhatsApp -->
+    @if (successMsg) { <div class="success" role="status">✅ {{ successMsg }}</div> }
+    @if (visit.lastBooking) {
+      @if (waBlocked) {
+        <div class="err">Your browser blocked WhatsApp from opening. Tap the button below to send the details.</div>
+      }
+      <button type="button" class="btn wa" (click)="openWhatsApp()">💬 Send Details on WhatsApp Again</button>
+    }
+  </div>
+</section>

@@ -1,0 +1,15 @@
+<!-- ===== 7. CUSTOMER REVIEWS ===== -->
+<section id="reviews">
+  <h2 class="sec-title">Happy Customers</h2>
+  <p class="sec-sub">What our ladies say about us</p>
+  <div class="reviews">
+    @for (r of reviews; track r.name) {
+      <div class="review">
+        <div class="stars">{{ r.rating | stars }}</div>
+        <p>"{{ r.text }}"</p>
+        <div class="who">{{ r.name }} — 📍 {{ r.city }}</div>
+        <div class="bought">Bought: {{ r.product }}</div>
+      </div>
+    }
+  </div>
+</section>

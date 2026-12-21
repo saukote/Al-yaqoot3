@@ -1,0 +1,7 @@
+.float-whatsapp{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:9px;background:#25D366;color:#fff;padding:13px 20px;border-radius:50px;font-weight:600;text-decoration:none;box-shadow:var(--shadow);transition:transform .3s,background-color .3s}
+.float-whatsapp:hover{transform:translateY(-4px);background:#1EBD5B}
+.float-whatsapp svg{width:22px;height:22px;fill:currentColor;flex:none}
+.m-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.m-item img{width:60px;height:70px;object-fit:cover;border-radius:10px;background:var(--lgold)}
+.m-item .n{flex:1;font-size:.9rem}
+.bag-hint{background:var(--lgold);color:var(--maroon);border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:600;margin-top:10px}

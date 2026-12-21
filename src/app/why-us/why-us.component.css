@@ -1,0 +1,8 @@
+.why{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:0 auto}
+.benefit{background:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow);transition:.3s;border-bottom:4px solid var(--gold)}
+.benefit:hover{transform:translateY(-6px)}
+.ico{font-size:2.4rem}
+.benefit h3{margin:6px 0}
+.benefit p{color:var(--grey)}
+
+@media(max-width:768px){.why{grid-template-columns:1fr}}

@@ -1,0 +1,9 @@
+footer{background:var(--maroon);color:var(--lgold);padding:50px 6% 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:30px}
+h4{color:var(--gold);margin-bottom:12px;letter-spacing:1px}
+a{display:block;color:var(--lgold);cursor:pointer;margin-bottom:6px;font-size:.92rem}
+a:hover{color:var(--gold)}
+p{font-size:.92rem;margin-bottom:6px}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.2);margin-top:30px;padding:16px 0;font-size:.85rem}
+
+@media(max-width:768px){.foot{grid-template-columns:1fr}}

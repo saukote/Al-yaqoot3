@@ -1,0 +1,17 @@
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:38px 6%;background:var(--cream);border-bottom:1px solid var(--lgold);position:relative}
+/* champagne hairline on top */
+.stats::before{content:"";position:absolute;top:0;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
+.stat{text-align:center;padding:4px 12px}
+.stat + .stat{border-left:1px solid var(--lgold)}
+.value{font-family:'Bodoni Moda','Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4.8vw,3.6rem);letter-spacing:-.035em;line-height:1.1;color:var(--maroon)}
+.star{font-size:.5em;color:var(--gold);margin-left:6px;vertical-align:.35em}
+.label{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+.note{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.15rem;color:var(--gold);margin-top:4px}
+
+@media(max-width:560px){
+  .stats{padding:28px 3%}
+  .stat{padding:4px 4px}
+  .value{font-size:clamp(2rem,8vw,2.7rem)}
+  .label{font-size:.62rem;letter-spacing:.12em}
+  .note{font-size:.95rem}
+}

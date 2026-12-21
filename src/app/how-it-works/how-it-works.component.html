@@ -1,0 +1,15 @@
+<!-- ===== 4. HOW IT WORKS ===== -->
+<section id="how">
+  <h2 class="sec-title">How Does It Work?</h2>
+  <p class="sec-sub">Shopping in Only 3 Simple Steps</p>
+  <div class="steps">
+    @for (s of steps; track s.title; let i = $index) {
+      <div class="step">
+        <div class="num">{{ i + 1 }}</div>
+        <div class="ico">{{ s.icon }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<!-- ===== 1. TOP ANNOUNCEMENT BAR ===== -->
+<div class="announce">
+  <span aria-hidden="true">✦</span>
+  <p>Experience Boutique at Your Home – Book a Home Visit Today</p>
+  <span aria-hidden="true">✦</span>
+</div>
+
+<!-- ===== 2. HEADER (STICKY) ===== -->
+<header>
+  <a class="logo" (click)="navTo('home')" aria-label="Al Yaqoot - Fashion Comes Home, go to top">
+    <img src="assets/images/al-yaqoot-logo.jpg" alt="Al Yaqoot - Fashion Comes Home" width="856" height="588">
+  </a>
+
+  <nav id="main-navigation" [class.open]="menuOpen" aria-label="Main navigation">
+    <ul>
+      @for (m of menu; track m.id) {
+        <li>
+          <a (click)="navTo(m.id)" [class.active]="activeSection === m.id"
+             [attr.aria-current]="activeSection === m.id ? 'page' : null">{{ m.label }}</a>
+        </li>
+      }
+      <li class="mobile-tools">
+        <button class="icon-btn" type="button" aria-label="Search outfits" (click)="showSearch = !showSearch; menuOpen = false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Wishlist" (click)="openWishlist()">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"/></svg>
+          <span>Wishlist ({{ visit.favorites.length }})</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Open Visit Bag" (click)="visit.showCart = true; menuOpen = false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <span>Visit Bag ({{ visit.selected.length }})</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="head-right">
+    <button class="icon-btn" title="Search" aria-label="Search outfits" (click)="showSearch = !showSearch">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </button>
+    <button class="icon-btn" title="Wishlist" [attr.aria-label]="'Wishlist (' + visit.favorites.length + ')'" (click)="openWishlist()">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"/></svg>
+      <span class="badge">{{ visit.favorites.length }}</span>
+    </button>
+    <button class="icon-btn" title="Visit Bag" aria-label="Open Visit Bag" (click)="visit.showCart = true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+      <span class="badge">{{ visit.selected.length }}</span>
+    </button>
+    <button class="hamburger" type="button" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen"
+            [attr.aria-controls]="'main-navigation'" (click)="menuOpen = !menuOpen">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  @if (showSearch) {
+    <div class="head-search">
+      <input type="text" placeholder="Search outfits by name..." aria-label="Search outfits"
+             [(ngModel)]="visit.searchText" (ngModelChange)="visit.scrollTo('collection')">
+    </div>
+  }
+</header>

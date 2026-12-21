@@ -1,0 +1,14 @@
+<!-- ===== 6. WHY US / BENEFITS ===== -->
+<section id="why">
+  <h2 class="sec-title">Why Al Yaqoot Fashion?</h2>
+  <p class="sec-sub">A shopping experience designed around you</p>
+  <div class="why">
+    @for (b of benefits; track b.title) {
+      <div class="benefit">
+        <div class="ico">{{ b.icon }}</div>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </div>
+    }
+  </div>
+</section>

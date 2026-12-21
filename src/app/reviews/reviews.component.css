@@ -1,0 +1,9 @@
+:host section{background:var(--lgold)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;border-radius:22px;padding:28px;box-shadow:var(--shadow);transition:.3s}
+.review:hover{transform:translateY(-6px)}
+.review p{margin:10px 0;font-style:italic;color:#444}
+.who{font-weight:700;color:var(--maroon)}
+.bought{font-size:.82rem;color:var(--grey)}
+
+@media(max-width:1000px){.reviews{grid-template-columns:1fr}}

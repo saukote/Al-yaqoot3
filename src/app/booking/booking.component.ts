@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CITIES, OWNER_WHATSAPP, SLOTS } from '../shared/data';
 import { BookingForm, BookingRecord } from '../shared/models';
+import { ModalComponent } from '../shared/modal/modal.component';
 import { VisitService } from '../shared/visit.service';
 
 const MIN_ITEMS = 3;
@@ -11,7 +12,7 @@ const MAX_ITEMS = 10;
 @Component({
   selector: 'app-booking',
   standalone: true,
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, DecimalPipe, ModalComponent],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css',
 })
@@ -26,12 +27,17 @@ export class BookingComponent {
   errorMsg = '';
   successMsg = '';
   waBlocked = false; // true if the browser blocked the WhatsApp popup
+  termsOpen = false;
 
   constructor(public visit: VisitService) {}
 
   /* How many more outfits are needed before booking */
   get needMore(): number {
     return Math.max(0, MIN_ITEMS - this.visit.selected.length);
+  }
+
+  openTerms(): void {
+    this.termsOpen = true;
   }
 
   private emptyBooking(): BookingForm {
@@ -87,6 +93,7 @@ export class BookingComponent {
       items,
       bookingId: 'YQ-2026-' + Math.floor(1000 + Math.random() * 9000),
       timestamp: new Date().toISOString(),
+      status: 'PENDING CONFIRMATION',
     };
 
     try {
@@ -99,8 +106,8 @@ export class BookingComponent {
 
     this.visit.lastBooking = record;
     this.successMsg =
-      `Thank you ${record.booking.name}! Your Home Visit is booked for ${record.booking.date} ` +
-      `(${record.booking.slot}). Booking ID: ${record.bookingId}. We will call you to confirm.`;
+      `Thank you ${record.booking.name}! Your Home Visit request is pending confirmation. ` +
+      `Booking ID: ${record.bookingId}. Send the WhatsApp message to Al Yaqoot to complete your request.`;
 
     /* Open WhatsApp now (still inside the click, so popup blockers allow it) */
     this.openWhatsApp();
@@ -134,6 +141,7 @@ export class BookingComponent {
       ...lines,
       '',
       'Payment: Cash / UPI after trial, no advance',
+      `Booking Status: ${r.status}`,
     ].join('\n');
   }
 

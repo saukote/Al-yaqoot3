@@ -15,7 +15,7 @@
         @for (p of visit.selected; track p.id) {
           <div class="sel-item">
             <span class="n">{{ p.name }} @if (p.size) { <small class="meta">(Size {{ p.size }})</small> }</span>
-            <b>₹{{ p.price | number }}</b>
+            <b class="amount">₹ {{ p.price | number }}</b>
             <button type="button" class="rm" aria-label="Remove outfit" (click)="visit.removeFromVisit(p)">✖</button>
           </div>
         }
@@ -70,7 +70,11 @@
       <!-- Terms -->
       <div class="check">
         <input id="terms" type="checkbox" name="agree" [(ngModel)]="booking.agree">
-        <label for="terms" class="terms-label">I agree to the Home Visit Terms &amp; Conditions *</label>
+        <label for="terms" class="terms-label">
+          I agree to the Home Visit
+          <button type="button" class="terms-link" (click)="openTerms()">Terms &amp; Conditions</button>
+          *
+        </label>
       </div>
       @if (f.submitted && !booking.agree) { <div class="field-err terms-err">Please accept the terms to continue</div> }
 
@@ -88,3 +92,84 @@
     }
   </div>
 </section>
+
+@if (termsOpen) {
+  <app-modal label="Terms & Conditions" (closed)="termsOpen = false">
+    <article class="terms-content">
+      <h2>Terms &amp; Conditions</h2>
+      <p class="terms-brand"><strong>Al Yaqoot – Fashion Comes Home</strong></p>
+      <p>By using our services or purchasing from Al Yaqoot, you agree to the following Terms &amp; Conditions.</p>
+
+      <section>
+        <h3>1. Try-On Policy</h3>
+        <ul>
+          <li>During every Home Visit, customers can try their first outfit for free.</li>
+          <li>If customers wish to try more outfits, additional charges will apply only to outfits they try but do not purchase.</li>
+        </ul>
+        <h4>Additional Try-On Charges</h4>
+        <ul>
+          <li>₹699–₹999 outfit: ₹79</li>
+          <li>₹1,000–₹1,999 outfit: ₹99</li>
+          <li>₹2,000 and above: ₹149</li>
+          <li>No try-on charge will apply to outfits purchased by the customer.</li>
+          <li>Our representative will inform the customer about any additional charges before they try the outfit.</li>
+          <li>Customers can choose whether or not they wish to try additional outfits.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>2. Payment</h3>
+        <ul>
+          <li>No advance payment is required for submitting a Home Visit request.</li>
+          <li>Payment is collected after selecting the outfits.</li>
+          <li>Accepted payment methods: UPI, Cash and Debit/Credit Cards, subject to availability.</li>
+          <li>Any applicable charges will be communicated before payment.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>3. Hygiene &amp; Outfit Damage</h3>
+        <ul>
+          <li>Customers must handle outfits with reasonable care during try-on.</li>
+          <li>Please avoid stains or damage caused by makeup, perfume, cosmetics, food or jewellery.</li>
+          <li>If an outfit is stained or damaged during try-on due to customer handling, Al Yaqoot may require its purchase at the displayed price, subject to assessment.</li>
+          <li>Any pre-existing damage must be reported before trying the outfit.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>4. Return &amp; Exchange</h3>
+        <ul>
+          <li>Please check the outfit's size, colour, fabric and condition before purchase.</li>
+          <li>Returns or exchanges are not accepted for change of mind, incorrect size selection or personal preference.</li>
+          <li>This policy does not affect rights available under applicable consumer protection laws.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>5. Cancellation &amp; Rescheduling</h3>
+        <ul>
+          <li>Customers may cancel a Home Visit without a cancellation fee.</li>
+          <li>Please inform us as early as possible through official WhatsApp.</li>
+          <li>Rescheduling is subject to availability.</li>
+          <li>Al Yaqoot may request a change in appointment due to unforeseen circumstances.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>6. Staff Safety &amp; Customer Privacy</h3>
+        <ul>
+          <li>Customers are expected to provide a safe and respectful environment for our representatives.</li>
+          <li>Customer phone numbers and home addresses are kept confidential and used only for booking, service and communication purposes.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>7. Contact Us</h3>
+        <p>For any questions or assistance, contact Al Yaqoot through our official WhatsApp or business email.</p>
+      </section>
+
+      <p class="terms-signoff"><strong>Al Yaqoot – Fashion Comes Home</strong><br><em>You Choose, We Bring!</em></p>
+    </article>
+  </app-modal>
+}

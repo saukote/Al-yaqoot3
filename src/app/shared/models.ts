@@ -39,4 +39,5 @@ export interface BookingRecord {
   items: Product[];
   bookingId: string;
   timestamp: string;
+  status: 'PENDING CONFIRMATION';
 }

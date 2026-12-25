@@ -26,7 +26,7 @@
             <b>{{ p.name }}</b>
             <div class="meta">{{ p.category }} @if (p.size) { • Size {{ p.size }} }</div>
           </div>
-          <b>₹{{ p.price | number }}</b>
+          <b class="amount">₹ {{ p.price | number }}</b>
           <button class="rm" (click)="visit.removeFromVisit(p)">✖</button>
         </div>
       }

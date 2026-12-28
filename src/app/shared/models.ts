@@ -11,7 +11,16 @@ export interface Product {
   rating: number;
   badge: string;
   sizes: string[];
+  description?: string[];
   size?: string;
+}
+
+export type OutfitSelectionType = 'main' | 'additional';
+
+export interface VisitSelection {
+  selectionId: number;
+  type: OutfitSelectionType;
+  product: Product;
 }
 
 export interface Review {
@@ -37,6 +46,9 @@ export interface BookingForm {
 export interface BookingRecord {
   booking: BookingForm;
   items: Product[];
+  mainItems: Product[];
+  additionalItems: Product[];
+  selections: VisitSelection[];
   bookingId: string;
   timestamp: string;
   status: 'PENDING CONFIRMATION';

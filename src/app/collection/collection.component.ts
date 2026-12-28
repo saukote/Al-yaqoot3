@@ -34,6 +34,8 @@ export class CollectionComponent {
       case 'price':  return [...list].sort((a, b) => a.price - b.price);
       case '-price': return [...list].sort((a, b) => b.price - a.price);
       case 'name':   return [...list].sort((a, b) => a.name.localeCompare(b.name));
+      case 'date-oldest': return [...list].sort((a, b) => a.id - b.id);
+      case 'date-newest': return [...list].sort((a, b) => b.id - a.id);
       default:       return list;
     }
   }

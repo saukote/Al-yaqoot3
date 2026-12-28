@@ -28,7 +28,7 @@ export const SLOTS = ['10 AM - 12 PM', '12 PM - 2 PM', '2 PM - 4 PM', '4 PM - 6 
 export const CITIES = ['Thane', 'Mulund', 'Dombivli', 'Kalyan', 'Mumbai', 'Other'];
 
 export const STEPS = [
-  { icon: '👗', title: 'Select on Website', text: 'Select 5 to 10 outfits of your choice from the collection and add them to your Visit Bag.' },
+  { icon: '👗', title: 'Select on Website', text: 'Select  outfits of your choice from the collection and add them to your Visit Bag.' },
   { icon: '🏠', title: 'Book Home Visit Slot', text: 'Choose your convenient date and time slot. We will come to your home with the outfits.' },
   { icon: '✨', title: 'Try at Home and Buy', text: 'Try at home, check the fabric. Buy only what you like. We will take the rest back.' },
 ];
@@ -55,6 +55,7 @@ export const PRODUCTS: Product[] = [
   { id: 10, name: 'Printed Straight Kurti',        category: 'Kurti',      wearCategory: 'Daily Wear',   fabric: 'Rayon',         price: 999,   oldPrice: 1499,  img: U('photo-1612336307429-8a898d10e223'), rating: 4.3, badge: '',           sizes: ['S', 'M', 'L', 'XL', 'XXL'] },
   { id: 11, name: 'Ivory Linen Co-ord Set',        category: 'Co-ord Set', wearCategory: 'Daily Wear',   fabric: 'Linen',         price: 2199,  oldPrice: 0,     img: U('photo-1566174053879-31528523f8ae'), rating: 4.5, badge: 'NEW',        sizes: ['S', 'M', 'L', 'XL'] },
   { id: 12, name: 'Organza Designer Saree',        category: 'Saree',      wearCategory: 'Party Wear',   fabric: 'Organza',       price: 4799,  oldPrice: 6299,  img: U('photo-1617627143233-aaa9b4bf4a4e'), rating: 4.6, badge: 'BESTSELLER', sizes: ['M', 'L', 'XL'] },
+  { id: 13, name: 'Elegant Gajji Silk Rayon Kaftan Suit', category: 'Suit', wearCategory: 'Festive Wear', fabric: 'Gajji Silk Rayon', price: 1599, oldPrice: 0, img: 'assets/images/elegant-gajji-silk-rayon-kaftan.jpeg', rating: 0, badge: 'NEW', sizes: ['S', 'M', 'L', 'XL', 'XXL'], description: ['Gajji Silk Rayon Embroidered Kaftan', 'Approx. 49-inch Length', 'Gajji Silk Rayon Pants with Work', 'Beautiful Lawn Printed Dupatta.'] },
 ];
 
 /* NOTE: these 3 reviews are the sample text from the original brief. Replace with real

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { HOME_VISIT_HIGHLIGHTS, HOME_VISIT_PHOTOS, REVIEWS, SITE_STATS } from '../shared/data';
+import { FormsModule, NgForm } from '@angular/forms';
+import { HOME_VISIT_HIGHLIGHTS, HOME_VISIT_PHOTOS, OWNER_WHATSAPP, REVIEWS, SITE_STATS } from '../shared/data';
 import { ModalComponent } from '../shared/modal/modal.component';
 import { StarsPipe } from '../shared/stars.pipe';
 import { VisitService } from '../shared/visit.service';
@@ -10,7 +11,7 @@ export type FeatureKey = 'quality' | 'visit' | 'pricing' | 'love';
 @Component({
   selector: 'app-features',
   standalone: true,
-  imports: [ModalComponent, StarsPipe],
+  imports: [FormsModule, ModalComponent, StarsPipe],
   templateUrl: './features.component.html',
   styleUrl: './features.component.css',
 })
@@ -30,6 +31,10 @@ export class FeaturesComponent {
   highlights = HOME_VISIT_HIGHLIGHTS;
   totalVisits = SITE_STATS.homeVisits;
   reviewIndex = 0;
+  showReviewForm = false;
+  reviewMessage = '';
+  reviewError = '';
+  reviewDraft = { name: '', city: '', rating: 5, text: '' };
 
   constructor(private visit: VisitService) {}
 
@@ -58,6 +63,39 @@ export class FeaturesComponent {
 
   next(): void {
     this.reviewIndex = (this.reviewIndex + 1) % this.reviews.length;
+  }
+
+  submitReview(form: NgForm): void {
+    this.reviewError = '';
+    this.reviewMessage = '';
+
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      return;
+    }
+
+    const message = [
+      'Customer Review Submission - Al Yaqoot Fashion',
+      '',
+      `Name: ${this.reviewDraft.name.trim()}`,
+      `City: ${this.reviewDraft.city.trim()}`,
+      `Rating: ${this.reviewDraft.rating} / 5`,
+      '',
+      'Review:',
+      this.reviewDraft.text.trim(),
+      '',
+      'Please review this submission for publication.',
+    ].join('\n');
+    const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(url, '_blank');
+
+    if (!whatsappWindow) {
+      this.reviewError = 'WhatsApp could not be opened. Please allow popups and try again.';
+      return;
+    }
+
+    whatsappWindow.opener = null;
+    this.reviewMessage = 'WhatsApp opened. Send the message to submit your review for approval.';
   }
 
   initials(name: string): string {

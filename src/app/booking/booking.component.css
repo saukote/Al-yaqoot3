@@ -4,7 +4,11 @@ input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;pad
 input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 .invalid{border-color:var(--red) !important}
 .field-err{color:var(--red);font-size:.8rem;margin-top:3px}
-.sel-list{background:var(--cream);border-radius:16px;padding:12px;margin-bottom:10px}
+.selection-group{background:var(--cream);border-radius:16px;padding:12px;margin-bottom:12px}
+.selection-group h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:8px;color:var(--maroon);font-family:var(--font-body);font-size:.95rem;font-weight:600}
+.selection-group h3 span{font-weight:500}
+.selection-group h3 small{margin-left:auto;color:var(--grey);font-size:.8rem;font-weight:400}
+.optional-group{border:1px dashed var(--gold-soft);background:#fff}
 .sel-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd;font-size:.9rem}
 .sel-item:last-child{border:none}
 .sel-item .n{flex:1}

@@ -16,24 +16,46 @@
     <div class="modal" (click)="$event.stopPropagation()">
       <h3>🛍️ Your Visit Bag</h3>
 
-      @if (visit.selected.length === 0) {
-        <div class="meta">Your bag is empty. Add 3 to 10 outfits.</div>
-      }
-      @for (p of visit.selected; track p.id) {
-        <div class="m-item">
-          <img [src]="p.img" alt="" (error)="$any($event.target).style.opacity = '0.25'">
-          <div class="n">
-            <b>{{ p.name }}</b>
-            <div class="meta">{{ p.category }} @if (p.size) { • Size {{ p.size }} }</div>
+      <div class="bag-selection-group">
+        <h4>Main Outfits <span>({{ visit.mainCount }})</span></h4>
+        @if (visit.mainSelections.length === 0) {
+          <div class="meta">No main outfits selected yet.</div>
+        }
+        @for (selection of visit.mainSelections; track selection.selectionId) {
+          <div class="m-item">
+            <img [src]="selection.product.img" alt="" (error)="$any($event.target).style.opacity = '0.25'">
+            <div class="n">
+              <b>{{ selection.product.name }}</b>
+              <div class="meta">{{ selection.product.category }} @if (selection.product.size) { • Size {{ selection.product.size }} }</div>
+            </div>
+            <b class="amount">₹ {{ selection.product.price | number }}</b>
+            <button class="rm" aria-label="Remove main outfit" (click)="visit.removeSelection(selection.selectionId)">✖</button>
           </div>
-          <b class="amount">₹ {{ p.price | number }}</b>
-          <button class="rm" (click)="visit.removeFromVisit(p)">✖</button>
-        </div>
-      }
+        }
+      </div>
 
-      @if (visit.selected.length > 0 && visit.selected.length < 3) {
-        <div class="bag-hint">Add {{ 3 - visit.selected.length }} more outfit(s) to book a visit (minimum 3).</div>
-      }
+      <div class="bag-selection-group">
+        <h4>Additional Outfits to Explore <span>({{ visit.additionalCount }} / 3)</span></h4>
+        @if (visit.additionalSelections.length === 0) {
+          <div class="meta">Optional: add up to 3 additional outfits.</div>
+        }
+        @for (selection of visit.additionalSelections; track selection.selectionId) {
+          <div class="m-item">
+            <img [src]="selection.product.img" alt="" (error)="$any($event.target).style.opacity = '0.25'">
+            <div class="n">
+              <b>{{ selection.product.name }}</b>
+              <div class="meta">{{ selection.product.category }} @if (selection.product.size) { • Size {{ selection.product.size }} }</div>
+            </div>
+            <b class="amount">₹ {{ selection.product.price | number }}</b>
+            <button class="rm" aria-label="Remove additional outfit" (click)="visit.removeSelection(selection.selectionId)">✖</button>
+          </div>
+        }
+      </div>
+
+      <div class="bag-counts">
+        Main: {{ visit.mainCount }} · Additional: {{ visit.additionalCount }} · Total: {{ visit.selected.length }}
+      </div>
+
       <div class="m-btns">
         <button class="btn btn-gold" (click)="bookNow()">Book Home Visit</button>
         <button class="btn btn-outline" (click)="visit.showCart = false">Close</button>

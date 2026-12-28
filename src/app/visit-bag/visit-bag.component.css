@@ -4,4 +4,8 @@
 .m-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
 .m-item img{width:60px;height:70px;object-fit:cover;border-radius:10px;background:var(--lgold)}
 .m-item .n{flex:1;font-size:.9rem}
+.bag-selection-group{margin-top:14px}
+.bag-selection-group h4{margin-bottom:6px;color:var(--maroon)}
+.bag-selection-group h4 span{font-family:var(--font-body);font-weight:500}
+.bag-counts{margin-top:14px;padding-top:10px;border-top:1px solid var(--lgold);text-align:right;font-weight:500;color:var(--maroon)}
 .bag-hint{background:var(--lgold);color:var(--maroon);border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:600;margin-top:10px}

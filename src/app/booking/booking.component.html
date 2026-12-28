@@ -1,28 +1,44 @@
 <!-- ===== 8. BOOK HOME VISIT FORM ===== -->
 <section id="book">
   <h2 class="sec-title">Book Your FREE Home Visit</h2>
-  <p class="sec-sub">Selected Outfits: {{ visit.selected.length }} | No Advance Payment Needed</p>
+  <p class="sec-sub">
+    Main: {{ visit.mainCount }} | Additional: {{ visit.additionalCount }} | Total: {{ visit.selected.length }}
+    | No Advance Payment Needed
+  </p>
 
   <div class="form-card">
     <form #f="ngForm" (ngSubmit)="confirmBooking(f)" novalidate>
 
-      <!-- Selected outfits with prices + auto total -->
-      <label>🛍️ Your Selected Outfits (min {{ minItems }}, max {{ maxItems }})</label>
-      <div class="sel-list">
-        @if (visit.selected.length === 0) {
-          <div class="meta">No outfits selected yet. Browse the collection and add outfits.</div>
+      <label>🛍️ Your Selected Outfits (Minimum {{ minMainItems }})</label>
+      <div class="selection-group">
+        <h3>Main Selected Outfits <span>({{ visit.mainCount }})</span></h3>
+        @if (visit.mainSelections.length === 0) {
+          <div class="meta">No main outfits selected yet. Browse the collection and add at least one.</div>
         }
-        @for (p of visit.selected; track p.id) {
+        @for (selection of visit.mainSelections; track selection.selectionId) {
           <div class="sel-item">
-            <span class="n">{{ p.name }} @if (p.size) { <small class="meta">(Size {{ p.size }})</small> }</span>
-            <b class="amount">₹ {{ p.price | number }}</b>
-            <button type="button" class="rm" aria-label="Remove outfit" (click)="visit.removeFromVisit(p)">✖</button>
+            <span class="n">{{ selection.product.name }} @if (selection.product.size) { <small class="meta">(Size {{ selection.product.size }})</small> }</span>
+            <b class="amount">₹ {{ selection.product.price | number }}</b>
+            <button type="button" class="rm" aria-label="Remove main outfit" (click)="visit.removeSelection(selection.selectionId)">✖</button>
           </div>
         }
       </div>
       @if (needMore > 0) {
-        <div class="hint">Add {{ needMore }} more outfit{{ needMore > 1 ? 's' : '' }} to book a visit.</div>
+        <div class="hint">Select at least {{ minMainItems }} main outfit to book a visit.</div>
       }
+      <div class="selection-group optional-group">
+        <h3>Additional Outfits to Explore <span>(Optional – Up to {{ maxAdditionalItems }})</span> <small>{{ visit.additionalCount }} / {{ maxAdditionalItems }} selected</small></h3>
+        @if (visit.additionalSelections.length === 0) {
+          <div class="meta">No additional outfits selected. This section is optional.</div>
+        }
+        @for (selection of visit.additionalSelections; track selection.selectionId) {
+          <div class="sel-item">
+            <span class="n">{{ selection.product.name }} @if (selection.product.size) { <small class="meta">(Size {{ selection.product.size }})</small> }</span>
+            <b class="amount">₹ {{ selection.product.price | number }}</b>
+            <button type="button" class="rm" aria-label="Remove additional outfit" (click)="visit.removeSelection(selection.selectionId)">✖</button>
+          </div>
+        }
+      </div>
       <!-- Name -->
       <label for="name">Full Name *</label>
       <input id="name" type="text" name="name" [(ngModel)]="booking.name" #name="ngModel" autocomplete="name"

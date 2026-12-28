@@ -6,8 +6,8 @@ import { BookingForm, BookingRecord } from '../shared/models';
 import { ModalComponent } from '../shared/modal/modal.component';
 import { VisitService } from '../shared/visit.service';
 
-const MIN_ITEMS = 3;
-const MAX_ITEMS = 10;
+const MIN_MAIN_ITEMS = 1;
+const MAX_ADDITIONAL_ITEMS = 3;
 
 @Component({
   selector: 'app-booking',
@@ -19,8 +19,8 @@ const MAX_ITEMS = 10;
 export class BookingComponent {
   slots = SLOTS;
   cities = CITIES;
-  minItems = MIN_ITEMS;
-  maxItems = MAX_ITEMS;
+  minMainItems = MIN_MAIN_ITEMS;
+  maxAdditionalItems = MAX_ADDITIONAL_ITEMS;
   today = this.toIsoDate(new Date());
 
   booking: BookingForm = this.emptyBooking();
@@ -33,7 +33,7 @@ export class BookingComponent {
 
   /* How many more outfits are needed before booking */
   get needMore(): number {
-    return Math.max(0, MIN_ITEMS - this.visit.selected.length);
+    return Math.max(0, MIN_MAIN_ITEMS - this.visit.mainCount);
   }
 
   openTerms(): void {
@@ -81,16 +81,32 @@ export class BookingComponent {
       this.errorMsg = 'Please fix the highlighted fields and accept the terms.';
       return;
     }
-    const count = this.visit.selected.length;
-    if (count < MIN_ITEMS || count > MAX_ITEMS) {
-      this.errorMsg = `Please select between ${MIN_ITEMS} and ${MAX_ITEMS} outfits before booking.`;
+    if (this.visit.mainCount < MIN_MAIN_ITEMS) {
+      this.errorMsg = 'Please select at least 1 main outfit before booking.';
+      return;
+    }
+    if (this.visit.additionalCount > MAX_ADDITIONAL_ITEMS) {
+      this.errorMsg = `You can select up to ${MAX_ADDITIONAL_ITEMS} additional outfits.`;
       return;
     }
 
-    const items = this.visit.selected.map((p) => ({ ...p }));
+    const selections = this.visit.selections.map((selection) => ({
+      ...selection,
+      product: { ...selection.product },
+    }));
+    const mainItems = selections
+      .filter((selection) => selection.type === 'main')
+      .map((selection) => selection.product);
+    const additionalItems = selections
+      .filter((selection) => selection.type === 'additional')
+      .map((selection) => selection.product);
+    const items = selections.map((selection) => selection.product);
     const record: BookingRecord = {
       booking: { ...b, name: b.name.trim(), address: b.address.trim(), date: this.prettyDate(b.date) },
       items,
+      mainItems,
+      additionalItems,
+      selections,
       bookingId: 'YQ-2026-' + Math.floor(1000 + Math.random() * 9000),
       timestamp: new Date().toISOString(),
       status: 'PENDING CONFIRMATION',
@@ -115,12 +131,12 @@ export class BookingComponent {
     /* Clear the form and the bag */
     form.resetForm();
     this.booking = this.emptyBooking();
-    this.visit.selected = [];
+    this.visit.clearSelection();
   }
 
   /* Message sent to the OWNER only */
   buildMessage(r: BookingRecord): string {
-    const lines = r.items.map(
+    const formatItems = (items: BookingRecord['items']) => items.map(
       (p, i) => `${i + 1}. ${p.name}${p.size ? ' (Size ' + p.size + ')' : ''} - Rs.${this.inr(p.price)}`,
     );
     return [
@@ -137,8 +153,12 @@ export class BookingComponent {
       `Date: ${r.booking.date}`,
       `Time Slot: ${r.booking.slot}`,
       '',
-      `Selected Outfits (${r.items.length}):`,
-      ...lines,
+      `Selected Outfits (${r.items.length} total):`,
+      `Main Outfits (${r.mainItems.length}):`,
+      ...formatItems(r.mainItems),
+      '',
+      `Additional Outfits (${r.additionalItems.length}):`,
+      ...formatItems(r.additionalItems),
       '',
       'Payment: Cash / UPI after trial, no advance',
       `Booking Status: ${r.status}`,

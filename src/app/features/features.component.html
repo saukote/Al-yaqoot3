@@ -155,7 +155,44 @@
           </div>
 
           <!-- Section A: Customer Reviews (slider) -->
-          <h3 class="section-h">Customer Reviews</h3>
+          <div class="reviews-heading">
+            <h3 class="section-h">Customer Reviews</h3>
+            <button type="button" class="add-review-btn" (click)="showReviewForm = !showReviewForm">
+              {{ showReviewForm ? 'Close Review Form' : 'Add a Review' }}
+            </button>
+          </div>
+          @if (showReviewForm) {
+            <form class="review-form" #reviewForm="ngForm" (ngSubmit)="submitReview(reviewForm)">
+              <p class="review-note">Share your experience. Reviews are sent to Al Yaqoot for approval before they appear here.</p>
+              <div class="review-fields">
+                <label>
+                  Your Name
+                  <input type="text" name="reviewName" [(ngModel)]="reviewDraft.name" required maxlength="80" autocomplete="name">
+                </label>
+                <label>
+                  City
+                  <input type="text" name="reviewCity" [(ngModel)]="reviewDraft.city" required maxlength="80" autocomplete="address-level2">
+                </label>
+                <label>
+                  Rating
+                  <select name="reviewRating" [(ngModel)]="reviewDraft.rating" required>
+                    <option [ngValue]="5">5 stars</option>
+                    <option [ngValue]="4">4 stars</option>
+                    <option [ngValue]="3">3 stars</option>
+                    <option [ngValue]="2">2 stars</option>
+                    <option [ngValue]="1">1 star</option>
+                  </select>
+                </label>
+              </div>
+              <label class="review-text-label">
+                Your Review
+                <textarea name="reviewText" [(ngModel)]="reviewDraft.text" required minlength="5" maxlength="1000" rows="4"></textarea>
+              </label>
+              @if (reviewError) { <p class="review-error" role="alert">{{ reviewError }}</p> }
+              @if (reviewMessage) { <p class="review-success" role="status">{{ reviewMessage }}</p> }
+              <button type="submit" class="btn btn-gold review-submit">Continue with WhatsApp</button>
+            </form>
+          }
           @if (reviews.length) {
             <div class="slider" aria-roledescription="carousel" aria-label="Customer reviews">
               <div class="track" [style.transform]="'translateX(-' + reviewIndex * 100 + '%)'">

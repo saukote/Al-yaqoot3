@@ -15,24 +15,33 @@
     <input type="text" [(ngModel)]="visit.searchText" placeholder="🔍 Search by name...">
     <select [(ngModel)]="sortBy">
       <option value="">Sort By</option>
+      <option value="-price">Best Selling</option>
       <option value="price">Price: Low to High</option>
       <option value="-price">Price: High to Low</option>
+      <option value="date-oldest">Date: Old to New</option>
+      <option value="date-newest">Date: New to Old</option>
       <option value="name">Name: A-Z</option>
     </select>
-    <button
+    <!-- <button
       type="button"
       class="fbtn"
       [class.active]="visit.showFavoritesOnly"
       [attr.aria-pressed]="visit.showFavoritesOnly"
       (click)="visit.showFavoritesOnly = !visit.showFavoritesOnly">
       {{ visit.showFavoritesOnly ? '♥ Showing Favorites' : '♡ Favorites (' + visit.favorites.length + ')' }}
-    </button>
+    </button> -->
   </div>
 
   <!-- Product grid -->
   <div class="grid">
     @for (p of filtered; track p.id) {
       <div class="card">
+        <button
+          type="button"
+          class="card-details-trigger"
+          [attr.aria-label]="'View details for ' + p.name"
+          (click)="openQuick(p)">
+        </button>
         @if (p.badge) {
           <span class="tag" [class.new]="p.badge === 'NEW'">{{ p.badge }}</span>
         }
@@ -53,7 +62,9 @@
         <div class="info">
           <h3>{{ p.name }}</h3>
           <div class="meta">{{ p.wearCategory }} • {{ p.category }} • {{ p.fabric }}</div>
-          <div class="stars">{{ p.rating | stars }} <span class="meta">({{ p.rating }})</span></div>
+          @if (p.rating > 0) {
+            <div class="stars">{{ p.rating | stars }} <span class="meta">({{ p.rating }})</span></div>
+          }
           <div class="price">
             <b>₹{{ p.price | number }}</b>
             @if (p.oldPrice) {
@@ -67,8 +78,8 @@
             }
           </div>
           <div class="btns">
-            <button class="btn btn-maroon" (click)="visit.addToVisit(p)">🛍️ Add to Home Visit</button>
-            <button class="btn btn-outline" (click)="openQuick(p)">👁️ Quick View</button>
+            <button class="btn btn-maroon" (click)="visit.addToVisit(p, 'main')">🛍️ Add Main Outfit</button>
+            <button class="btn btn-outline" (click)="visit.addToVisit(p, 'additional')">＋ Add Optional</button>
           </div>
         </div>
       </div>
@@ -87,7 +98,9 @@
         <div>
           <h3>{{ q.name }}</h3>
           <div class="meta">{{ q.category }} • {{ q.fabric }}</div>
-          <div class="stars">{{ q.rating | stars }} ({{ q.rating }})</div>
+          @if (q.rating > 0) {
+            <div class="stars">{{ q.rating | stars }} ({{ q.rating }})</div>
+          }
           <div class="price qv-price">
             <b>₹{{ q.price | number }}</b>
             @if (q.oldPrice) {
@@ -95,14 +108,23 @@
               <span class="off">{{ getDiscount(q) }}% OFF</span>
             }
           </div>
-          <p class="meta">Premium quality {{ q.fabric }} {{ q.category | lowercase }}. Try it at home, feel the fabric, and pay only if you love it.</p>
+          @if (q.description?.length) {
+            <ul class="meta qv-description">
+              @for (line of q.description; track line) {
+                <li>{{ line }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="meta">Premium quality {{ q.fabric }} {{ q.category | lowercase }}. Try it at home, feel the fabric, and pay only if you love it.</p>
+          }
           <div class="sizes qv-sizes">
             @for (sz of q.sizes; track sz) {
               <span class="size" [class.sel]="q.size === sz" (click)="q.size = sz">{{ sz }}</span>
             }
           </div>
           <div class="m-btns">
-            <button class="btn btn-gold" (click)="visit.addToVisit(q)">Add to Home Visit</button>
+            <button class="btn btn-gold" (click)="visit.addToVisit(q, 'main')">Add Main Outfit</button>
+            <button class="btn btn-outline" (click)="visit.addToVisit(q, 'additional')">Add Optional Outfit</button>
             <button class="btn btn-outline" (click)="closeQuick()">Close</button>
           </div>
         </div>

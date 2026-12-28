@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BookingRecord, Product } from './models';
+import { BookingRecord, OutfitSelectionType, Product, VisitSelection } from './models';
 
 /* ===== SHARED STATE: Visit Bag, toast, quick view, search ===== */
 @Injectable({ providedIn: 'root' })
@@ -7,7 +7,8 @@ export class VisitService {
   private readonly favoritesStorageKey = 'al-yaqoot-favorites';
   favorites: number[] = this.loadFavorites();
   showFavoritesOnly = false;
-  selected: Product[] = [];
+  private visitSelections: VisitSelection[] = [];
+  private nextSelectionId = 1;
   showCart = false;
   quick: Product | null = null;
   searchText = '';
@@ -19,6 +20,34 @@ export class VisitService {
 
   get total(): number {
     return this.selected.reduce((t, p) => t + p.price, 0);
+  }
+
+  get selections(): VisitSelection[] {
+    return this.visitSelections;
+  }
+
+  get mainSelections(): VisitSelection[] {
+    return this.visitSelections.filter((selection) => selection.type === 'main');
+  }
+
+  get additionalSelections(): VisitSelection[] {
+    return this.visitSelections.filter((selection) => selection.type === 'additional');
+  }
+
+  get mainCount(): number {
+    return this.mainSelections.length;
+  }
+
+  get additionalCount(): number {
+    return this.additionalSelections.length;
+  }
+
+  get selected(): Product[] {
+    return this.visitSelections.map((selection) => selection.product);
+  }
+
+  set selected(products: Product[]) {
+    this.visitSelections = products.map((product) => this.createSelection(product, 'main'));
   }
 
   isFavorite(p: Product): boolean {
@@ -42,21 +71,36 @@ export class VisitService {
     }
   }
 
-  addToVisit(p: Product): void {
-    if (this.selected.some((x) => x.id === p.id)) {
-      alert('Already added');
+  addToVisit(p: Product, type: OutfitSelectionType = 'main'): void {
+    if (type === 'additional' && this.additionalCount >= 3) {
+      alert([
+        'Maximum 3 Additional Outfits Allowed',
+        '',
+        'You can select up to 3 additional outfits to explore during your Home Visit.',
+        '',
+        `Main outfits selected: ${this.mainCount}`,
+        `Additional outfits selected: ${this.additionalCount}`,
+        `Total outfits selected: ${this.selected.length}`,
+      ].join('\n'));
       return;
     }
-    if (this.selected.length >= 10) {
-      this.showToast('Maximum 10 outfits allowed', true);
-      return;
-    }
-    this.selected.push({ ...p });
-    this.showToast('Added to Visit Bag');
+    this.visitSelections.push(this.createSelection(p, type));
+    this.showToast(type === 'additional' ? 'Added to Additional Outfits' : 'Added to Main Outfits');
   }
 
   removeFromVisit(p: Product): void {
-    this.selected = this.selected.filter((x) => x.id !== p.id);
+    const index = this.visitSelections.findIndex((selection) => selection.product === p);
+    const fallbackIndex = this.visitSelections.findIndex((selection) => selection.product.id === p.id);
+    const removeIndex = index >= 0 ? index : fallbackIndex;
+    if (removeIndex >= 0) this.visitSelections.splice(removeIndex, 1);
+  }
+
+  removeSelection(selectionId: number): void {
+    this.visitSelections = this.visitSelections.filter((selection) => selection.selectionId !== selectionId);
+  }
+
+  clearSelection(): void {
+    this.visitSelections = [];
   }
 
   showToast(msg: string, warn = false): void {
@@ -68,6 +112,14 @@ export class VisitService {
 
   scrollTo(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  private createSelection(product: Product, type: OutfitSelectionType): VisitSelection {
+    return {
+      selectionId: this.nextSelectionId++,
+      type,
+      product: { ...product },
+    };
   }
 
   private loadFavorites(): number[] {

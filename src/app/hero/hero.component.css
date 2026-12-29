@@ -3,9 +3,11 @@
   min-height:clamp(520px,calc(100vh - 135px),680px);
   padding:0 6%;
   background-color:#F5E9DD;
-  background-image:url('/assets/images/hero-model.jpg');ssss
+  /* background-image:url('/assets/images/hero-model.jpg'); */
+  background-image:url('/assets/images/hero-model.jpg');
   background-size:cover;
   background-position:center center;
+  background-repeat:no-repeat;
   color:#481329;
   overflow:hidden;
 }
